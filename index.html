@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 7 – Lógica Proposicional | Colegio Escolaris</title>
+    <meta name="description"
+        content="Guía didáctica interactiva de Lógica Proposicional para Segundo Básico – Colegio Escolaris">
+    <style>
+        :root {
+            --naranja: #db6015;
+            --amarillo: #f7be00;
+            --azul: #244b5a;
+            --rojo: #993921;
+            --bg-claro: #f0f8ff;
+            --blanco: #ffffff;
+            --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            font-family: var(--font);
+            background: var(--azul);
+        }
+
+        /* SLIDE CONTAINER */
+        #deck {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 80px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .45s ease, transform .45s ease;
+            transform: translateX(60px);
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(0);
+        }
+
+        .slide.prev {
+            transform: translateX(-60px);
+        }
+
+        /* ARROWS */
+        .arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            background: rgba(36, 75, 90, .75);
+            color: #fff;
+            border: none;
+            font-size: 2.6rem;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .25s, transform .25s;
+            backdrop-filter: blur(4px);
+        }
+
+        .arrow:hover {
+            background: var(--naranja);
+            transform: translateY(-50%) scale(1.12);
+        }
+
+        .arrow.left {
+            left: 14px;
+        }
+
+        .arrow.right {
+            right: 14px;
+        }
+
+        /* PROGRESS */
+        #progress {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--naranja), var(--amarillo));
+            transition: width .4s ease;
+            z-index: 100;
+            border-radius: 0 3px 0 0;
+        }
+
+        /* TYPOGRAPHY */
+        h1 {
+            font-size: 2.4rem;
+            color: var(--azul);
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            color: var(--naranja);
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            color: var(--azul);
+            margin-bottom: 10px;
+        }
+
+        p,
+        .txt {
+            font-size: 1.08rem;
+            color: #333;
+            line-height: 1.65;
+            text-align: center;
+            max-width: 800px;
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--blanco);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
+            padding: 28px 32px;
+            margin: 10px 0;
+            width: 100%;
+            max-width: 820px;
+            text-align: left;
+        }
+
+        .card.accent {
+            border-left: 5px solid var(--naranja);
+        }
+
+        .card.blue {
+            border-left: 5px solid var(--azul);
+        }
+
+        /* TAGS */
+        .tag {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: .88rem;
+            font-weight: 700;
+            margin: 4px;
+        }
+
+        .tag.v {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .tag.f {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* TABLE */
+        .truth-table {
+            border-collapse: collapse;
+            margin: 12px auto;
+            font-size: 1.05rem;
+            min-width: 340px;
+        }
+
+        .truth-table th {
+            background: var(--azul);
+            color: #fff;
+            padding: 10px 18px;
+            text-align: center;
+        }
+
+        .truth-table td {
+            padding: 9px 18px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .truth-table td.tag {
+            display: table-cell;
+            margin: 0;
+            border-radius: 0;
+        }
+
+        .truth-table tr:nth-child(even) {
+            background: #f7fbff;
+        }
+
+        .truth-table .highlight {
+            background: rgba(219, 96, 21, .15);
+            font-weight: 700;
+        }
+
+        .truth-table .highlight-blue {
+            background: rgba(36, 75, 90, .1);
+            font-weight: 700;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .25s, transform .15s;
+            margin: 6px;
+        }
+
+        .btn:active {
+            transform: scale(.96);
+        }
+
+        .btn-primary {
+            background: var(--naranja);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #c15513;
+        }
+
+        .btn-secondary {
+            background: var(--azul);
+            color: #fff;
+        }
+
+        .btn-secondary:hover {
+            background: #1a3844;
+        }
+
+        .btn-option {
+            background: var(--blanco);
+            color: var(--azul);
+            border: 2px solid var(--azul);
+            border-radius: 12px;
+            min-width: 100px;
+        }
+
+        .btn-option:hover {
+            background: var(--bg-claro);
+        }
+
+        .btn-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .btn-option.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        /* FEEDBACK */
+        .feedback {
+            margin-top: 12px;
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            display: none;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: fadeUp .35s ease;
+        }
+
+        .feedback.ok {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .feedback.no {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* KEYWORD GRID */
+        .kw-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            width: 100%;
+            max-width: 820px;
+        }
+
+        .kw-card {
+            background: var(--blanco);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
+            text-align: center;
+        }
+
+        .kw-card strong {
+            color: var(--naranja);
+            font-size: 1.05rem;
+        }
+
+        .kw-card p {
+            font-size: .9rem;
+            color: #555;
+            margin-top: 4px;
+        }
+
+        /* EXAMPLE BOXES */
+        .ex-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .ex-box {
+            padding: 14px 22px;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .ex-box.v {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .ex-box.f {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .ex-box.neutral {
+            background: #e8edf1;
+            color: var(--azul);
+        }
+
+        /* CONNECTIVE HEADER */
+        .conn-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .conn-symbol {
+            font-size: 2.8rem;
+            color: var(--naranja);
+            font-weight: 700;
+        }
+
+        /* MISC */
+        .emoji-big {
+            font-size: 3.2rem;
+            margin-bottom: 6px;
+        }
+
+        .star {
+            font-size: 4rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        ul.clean {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul.clean li {
+            padding: 6px 0;
+            font-size: 1.05rem;
+            color: #333;
+        }
+
+        ul.clean li::before {
+            content: '▸ ';
+            color: var(--naranja);
+            font-weight: 700;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:700px) {
+            .slide {
+                padding: 40px 24px;
+            }
+
+            h1 {
+                font-size: 1.7rem;
+            }
+
+            .arrow {
+                width: 44px;
+                height: 44px;
+                font-size: 1.8rem;
+            }
+
+            .truth-table {
+                font-size: .9rem;
+            }
+
+            .truth-table th,
+            .truth-table td {
+                padding: 7px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ARROWS -->
+    <button class="arrow left" onclick="go(-1)" aria-label="Anterior">&#10094;</button>
+    <button class="arrow right" onclick="go(1)" aria-label="Siguiente">&#10095;</button>
+    <div id="progress"></div>
+
+    <div id="deck">
+
+        <!-- ===== SLIDE 0 – PORTADA ===== -->
+        <div class="slide active" style="background:linear-gradient(135deg,var(--bg-claro),#ddeaf3);">
+            <div class="emoji-big">🧠</div>
+
+            <h1 style="font-size:2.6rem;">Lógica Proposicional</h1>
+            <p style="font-size:1.1rem;color:var(--azul);margin-bottom:6px;"><strong>Matemática · Segundo Básico ·
+                    Lección 7</strong></p>
+            <div style="display:flex;gap:14px;margin:18px 0;flex-wrap:wrap;justify-content:center;">
+                <span class="tag v" style="font-size:1.1rem;">✔ V</span>
+                <span class="tag f" style="font-size:1.1rem;">✘ F</span>
+                <span class="tag v" style="font-size:1.1rem;">✔ V</span>
+                <span class="tag f" style="font-size:1.1rem;">✘ F</span>
+            </div>
+            <p style="font-style:italic;color:#555;max-width:600px;margin-top:10px;">«¡Aprende a pensar como un
+                matemático y a razonar con precisión!»</p>
+        </div>
+
+        <!-- ===== SLIDE 1 – OBJETIVOS ===== -->
+        <div class="slide" style="background:var(--bg-claro);">
+            <h1>🎯 Objetivos de Aprendizaje</h1>
+            <div class="card accent" style="max-width:680px;">
+                <ul class="clean">
+                    <li>Identificar proposiciones simples y compuestas.</li>
+                    <li>Reconocer los conectivos lógicos básicos.</li>
+                    <li>Comprender qué ocurre al unir proposiciones con cada conectivo.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 2 – ACTIVACIÓN ===== -->
+        <div class="slide" style="background:var(--blanco);">
+            <h1>💡 ¿Qué sabes ya?</h1>
+            <div class="card blue" style="max-width:680px;">
+                <ul class="clean">
+                    <li>¿Qué significa que algo sea <strong>verdadero</strong> o <strong>falso</strong>?</li>
+                    <li>¿Todas las oraciones pueden ser verdaderas o falsas?</li>
+                    <li>¿Qué pasa cuando unimos dos afirmaciones con <strong>«y»</strong> o con <strong>«o»</strong>?
+                    </li>
+                </ul>
+            </div>
+            <p style="margin-top:14px;color:#888;font-size:.92rem;">Piensa unos segundos antes de avanzar…</p>
+        </div>
+
+        <!-- ===== SLIDE 3 – PALABRAS CLAVE ===== -->
+        <div class="slide" style="background:var(--bg-claro);">
+            <h1>🔑 Palabras Clave</h1>
+            <div class="kw-grid">
+                <div class="kw-card"><strong>Proposición</strong>
+                    <p>Oración que es V o F</p>
+                </div>
+                <div class="kw-card"><strong>Valor de verdad</strong>
+                    <p>V (verdadero) o F (falso)</p>
+                </div>
+                <div class="kw-card"><strong>Conectivo lógico</strong>
+                    <p>Palabra que une proposiciones</p>
+                </div>
+                <div class="kw-card"><strong>Conjunción (∧)</strong>
+                    <p>Equivale a «y»</p>
+                </div>
+                <div class="kw-card"><strong>Disyunción (∨)</strong>
+                    <p>Equivale a «o»</p>
+                </div>
+                <div class="kw-card"><strong>Condicional (→)</strong>
+                    <p>«Si… entonces»</p>
+                </div>
+                <div class="kw-card"><strong>Bicondicional (↔)</strong>
+                    <p>«Si y solo si»</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 4 – ¿QUÉ ES UNA PROPOSICIÓN? ===== -->
+        <div class="slide" style="background:var(--blanco);">
+            <h1>📘 ¿Qué es una proposición?</h1>
+            <p class="txt">Una <strong>proposición</strong> es una oración que puede ser <strong>verdadera (V)</strong>
+                o <strong>falsa (F)</strong>.</p>
+            <div class="ex-row" style="margin-top:16px;">
+                <div class="ex-box v">✔ «2 + 2 = 4» → V</div>
+                <div class="ex-box f">✘ «Guatemala está en Europa» → F</div>
+            </div>
+            <h3 style="margin-top:22px;">Estas NO son proposiciones:</h3>
+            <div class="ex-row">
+                <div class="ex-box neutral">❓ «¿Qué hora es?» — Pregunta</div>
+                <div class="ex-box neutral">📢 «¡Cierra la puerta!» — Orden</div>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 5 – PROPOSICIONES SIMPLES ===== -->
+        <div class="slide" style="background:var(--bg-claro);">
+            <h1>📗 Proposiciones Simples</h1>
+            <p class="txt">Contienen <strong>una sola idea</strong>. Las representamos con letras minúsculas.</p>
+            <div class="card accent" style="max-width:600px;margin-top:14px;">
+                <p style="font-size:1.15rem;"><strong style="color:var(--naranja);">p :</strong> «Hoy es lunes.»</p>
+                <p style="font-size:1.15rem;margin-top:8px;"><strong style="color:var(--naranja);">q :</strong> «Está
+                    lloviendo.»</p>
+            </div>
+            <p class="txt" style="margin-top:14px;color:#666;">Cada una puede ser verdadera o falsa por sí sola.</p>
+        </div>
+
+        <!-- ===== SLIDE 6 – PROPOSICIONES COMPUESTAS ===== -->
+        <div class="slide" style="background:var(--blanco);">
+            <h1>📙 Proposiciones Compuestas</h1>
+            <p class="txt">Se forman al <strong>unir proposiciones simples</strong> con un <strong>conectivo
+                    lógico</strong>.</p>
+            <div class="card blue" style="max-width:650px;margin-top:14px;text-align:center;">
+                <p style="font-size:1.2rem;"><strong style="color:var(--azul);">p</strong> <span
+                        style="color:var(--naranja);font-weight:700;">y</span> <strong
+                        style="color:var(--azul);">q</strong> → «Hoy es lunes <em>y</em> está lloviendo.»</p>
+                <p style="font-size:1.2rem;margin-top:10px;"><strong style="color:var(--azul);">p</strong> <span
+                        style="color:var(--naranja);font-weight:700;">o</span> <strong
+                        style="color:var(--azul);">q</strong> → «Hoy es lunes <em>o</em> está lloviendo.»</p>
+            </div>
+            <p class="txt" style="margin-top:14px;">El <strong>conectivo</strong> determina cómo se comporta el valor de
+                verdad.</p>
+        </div>
+
+        <!-- ===== SLIDE 7 – CONJUNCIÓN INTRO ===== -->
+        <div class="slide" style="background:var(--bg-claro);">
+            <div class="conn-header"><span class="conn-symbol">∧</span>
+                <div>
+                    <h1 style="margin:0;">Conjunción — «y»</h1>
+                    <p style="color:#666;">Conectivo lógico #1</p>
+                </div>
+            </div>
+            <div class="card accent" style="max-width:680px;">
+                <p class="txt" style="text-align:left;">La conjunción <strong>p ∧ q</strong> es <strong>verdadera
+                        SOLO</strong> cuando <em>ambas</em> proposiciones son verdaderas.</p>
+                <p style="margin-top:10px;font-size:1rem;color:#555;text-align:left;">Ejemplo: «Hoy es lunes
+                    <strong>y</strong> está lloviendo» solo es verdad si <em>ambas</em> cosas ocurren.
+                </p>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 8 – CONJUNCIÓN TABLA ===== -->
+        <div class="slide" style="background:var(--blanco);">
+            <h2>Tabla de Verdad — Conjunción (∧)</h2>
+            <table class="truth-table">
+                <tr>
+                    <th>p</th>
+                    <th>q</th>
+                    <th>p ∧ q</th>
+                </tr>
+                <tr class="highlight">
+                    <td class="tag v" style="border-radius:0;">V</td>
+                    <td class="tag v" style="border-radius:0;">V</td>
+                    <td class="tag v" style="border-radius:0;font-size:1.1rem;">V ✔</td>
+                </tr>
+                <tr>
+                    <td>V</td>
+                    <td>F</td>
+                    <td class="tag f" style="border-radius:0;">F</td>
+                </tr>
+                <tr>
+                    <td>F</td>
+                    <td>V</td>
+                    <td class="tag f" style="border-radius:0;">F</td>
+                </tr>
+                <tr>
+                    <td>F</td>
+                    <td>F</td>
+                    <td class="tag f" style="border-radius:0;">F</td>
+                </tr>
+            </table>
+            <p class="txt" style="margin-top:10px;"><strong>Recuerda:</strong> con «y», <em>ambas</em> deben ser
+                verdaderas. Si una falla, todo es falso.</p>
+        </div>
+
+        <!-- ===== SLIDE 9 – DISYUNCIÓN INTRO ===== -->
+        <div class="slide" style="background:var(--bg-claro);">
+            <div class="conn-header"><span class="conn-symbol">∨</span>
+                <div>
+                    <h1 style="margin:0;">Disyunción — «o»</h1>
+                    <p style="color:#666;">Conectivo lógico #2</p>
+                </div>
+            </div>
+            <div class="card accent" style="max-width:680px;">
+                <p class="txt" style="text-align:left;">La disyunción <strong>p ∨ q</strong> es verdadera cuando
+                    <strong>al menos una</strong> proposición es verdadera.
+                </p>
+                <p style="margin-top:10px;font-size:1rem;color:#555;text-align:left;">Ejemplo: «Hoy es lunes
+                    <strong>o</strong> está lloviendo» es verdad con que <em>una</em> de las dos sea cierta.
+                </p>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 10 – DISYUNCIÓN TABLA ===== -->
+        <div class="slide" style="background:var(--blanco);">
+            <h2>Tabla de Verdad — Disyunción (∨)</h2>
+            <table class="truth-table">
+                <tr>
+                    <th>p</th>
+                    <th>q</th>
+                    <th>p ∨ q</th>
+                </tr>
+                <tr class="highlight-blue">
+                    <td class="tag v" style="border-radius:0;">V</td>
+                    <td class="tag v" style="border-radius:0;">V</td>
+                    <td class="tag v" style="border-radius:0;">V</td>
+                </tr>
+                <tr class="highlight-blue">
+                    <td>V</td>
+                    <td>F</td>
+                    <td class="tag v" style="border-radius:0;">V</td>
+                </tr>
+                <tr class="highlight-blue">
+                    <td>F</td>
+                    <td>V</td>
+                    <td class="tag v" style="border-radius:0;">V</td>
+                </tr>
+                <tr>
+                    <td>F</td>
+                    <td>F</td>
+                    <td class="tag f" style="border-radius:0;font-size:1.1rem;">F ✘</td>
+                </tr>
+            </table>
+            <p class="txt" style="margin-top:10px;"><strong>Solo es falsa</strong> cuando <em>ambas</em> son falsas.
+                Compara: la conjunción necesita las dos verdaderas; la disyunción solo una.</p>
+        </div>
+
+        <!-- ===== SLIDE 11 – CONDICIONAL INTRO ===== -->
+        <div class="slide" style="background:var(--bg-claro);">
+            <div class="conn-header"><span class="conn-symbol">→</span>
+                <div>
+                    <h1 style="margin:0;">Condicional — «si… entonces»</h1>
+                    <p style="color:#666;">Conectivo lógico #3</p>
+                </div>
+            </div>
+            <div class="card accent" style="max-width:700px;">
+                <p class="txt" style="text-align:left;">El condicional <strong>p → q</strong> significa:
+                    «<strong>Si</strong> p ocurre, <strong>entonces</strong> q ocurre.»</p>
+                <p style="margin-top:10px;font-size:1rem;color:#555;text-align:left;">Es <strong>falso SOLO</strong>
+                    cuando p es verdadera y q es falsa. En todos los demás casos es verdadero.</p>
+                <p style="margin-top:10px;font-size:1rem;color:#555;text-align:left;">Ejemplo: «<strong>Si</strong>
+                    estudio, <strong>entonces</strong> apruebo.» Solo falla cuando estudias pero no apruebas.</p>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 12 – CONDICIONAL TABLA ===== -->
+        <div class="slide" style="background:var(--blanco);">
+            <h2>Tabla de Verdad — Condicional (→)</h2>
+            <table class="truth-table">
+                <tr>
+                    <th>p</th>
+                    <th>q</th>
+                    <th>p → q</th>
+                </tr>
+                <tr>
+                    <td class="tag v" style="border-radius:0;">V</td>
+                    <td class="tag v" style="border-radius:0;">V</td>
+                    <td class="tag v" style="border-radius:0;">V</td>
+                </tr>
+                <tr class="highlight">
+                    <td>V</td>
+                    <td>F</td>
+                    <td class="tag f" style="border-radius:0;font-size:1.1rem;">F ✘</td>
+                </tr>
+                <tr>
+                    <td>F</td>
+                    <td>V</td>
+                    <td class="tag v" style="border-radius:0;">V</td>
+                </tr>
+                <tr>
+                    <td>F</td>
+                    <td>F</td>
+                    <td class="tag v" style="border-radius:0;">V</td>
+                </tr>
+            </table>
+            <div class="card blue" style="max-width:620px;margin-top:12px;text-align:center;">
+                <p style="font-size:.98rem;">💡 <strong>¿Por qué es verdadero cuando p es falso?</strong> Porque si la
+                    condición no se cumple, no hay forma de incumplir la promesa. Es como decir «si llueve, llevo
+                    paraguas»: si no llueve, no importa qué hagas.</p>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 13 – BICONDICIONAL INTRO ===== -->
+        <div class="slide" style="background:var(--bg-claro);">
+            <div class="conn-header"><span class="conn-symbol">↔</span>
+                <div>
+                    <h1 style="margin:0;">Bicondicional — «si y solo si»</h1>
+                    <p style="color:#666;">Conectivo lógico #4</p>
+                </div>
+            </div>
+            <div class="card accent" style="max-width:700px;">
+                <p class="txt" style="text-align:left;">El bicondicional <strong>p ↔ q</strong> es verdadero cuando
+                    <strong>ambas proposiciones tienen el mismo valor</strong>.
+                </p>
+                <p style="margin-top:10px;font-size:1rem;color:#555;text-align:left;">Ejemplo: «Apruebo <strong>si y
+                        solo si</strong> estudio.» Es verdad cuando ambas pasan o ambas no pasan.</p>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 14 – BICONDICIONAL TABLA ===== -->
+        <div class="slide" style="background:var(--blanco);">
+            <h2>Tabla de Verdad — Bicondicional (↔)</h2>
+            <table class="truth-table">
+                <tr>
+                    <th>p</th>
+                    <th>q</th>
+                    <th>p ↔ q</th>
+                </tr>
+                <tr class="highlight-blue">
+                    <td class="tag v" style="border-radius:0;">V</td>
+                    <td class="tag v" style="border-radius:0;">V</td>
+                    <td class="tag v" style="border-radius:0;">V ✔</td>
+                </tr>
+                <tr>
+                    <td>V</td>
+                    <td>F</td>
+                    <td class="tag f" style="border-radius:0;">F</td>
+                </tr>
+                <tr>
+                    <td>F</td>
+                    <td>V</td>
+                    <td class="tag f" style="border-radius:0;">F</td>
+                </tr>
+                <tr class="highlight-blue">
+                    <td>F</td>
+                    <td>F</td>
+                    <td class="tag v" style="border-radius:0;">V ✔</td>
+                </tr>
+            </table>
+            <p class="txt" style="margin-top:10px;"><strong>Verdadero cuando coinciden</strong> (ambas V o ambas F).
+                Falso cuando son diferentes.</p>
+        </div>
+
+        <!-- ===== SLIDE 15 – ACTIVIDAD DE COMPRENSIÓN ===== -->
+        <div class="slide" style="background:var(--bg-claro);">
+            <h1>✏️ Actividad de Comprensión</h1>
+            <div id="quiz1" class="card accent" style="max-width:700px;">
+                <p style="font-weight:700;margin-bottom:10px;">Pregunta 1: Si p = F y q = F, ¿cuál es el resultado de p
+                    ∨ q?</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                    <button class="btn btn-option" onclick="checkQ('q1',this,'F')">F</button>
+                    <button class="btn btn-option" onclick="checkQ('q1',this,'V')">V</button>
+                </div>
+                <div id="fb-q1" class="feedback"></div>
+            </div>
+            <div id="quiz2" class="card accent" style="max-width:700px;margin-top:10px;">
+                <p style="font-weight:700;margin-bottom:10px;">Pregunta 2: ¿Cuándo es falsa una conjunción (p ∧ q)?</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                    <button class="btn btn-option" onclick="checkQ('q2',this,'when-one-false')">Cuando al menos una es
+                        falsa</button>
+                    <button class="btn btn-option" onclick="checkQ('q2',this,'when-both-true')">Cuando ambas son
+                        verdaderas</button>
+                </div>
+                <div id="fb-q2" class="feedback"></div>
+            </div>
+            <div id="quiz3" class="card accent" style="max-width:700px;margin-top:10px;">
+                <p style="font-weight:700;margin-bottom:10px;">Pregunta 3: En la oración «Estudio <strong>y</strong>
+                    apruebo», ¿qué conectivo se usa?</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                    <button class="btn btn-option" onclick="checkQ('q3',this,'conj')">Conjunción (∧)</button>
+                    <button class="btn btn-option" onclick="checkQ('q3',this,'disy')">Disyunción (∨)</button>
+                    <button class="btn btn-option" onclick="checkQ('q3',this,'cond')">Condicional (→)</button>
+                </div>
+                <div id="fb-q3" class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 16 – JUEGO DETECTOR DE VERDAD ===== -->
+        <div class="slide" style="background:var(--blanco);">
+            <h1>🎮 El Detector de Verdad</h1>
+            <p class="txt" style="margin-bottom:14px;">Elige el valor correcto de la proposición compuesta según los
+                valores dados.</p>
+            <div id="game-area" class="card accent" style="max-width:700px;text-align:center;">
+                <p id="game-q" style="font-size:1.2rem;font-weight:700;margin-bottom:14px;"></p>
+                <div style="display:flex;gap:14px;justify-content:center;">
+                    <button class="btn btn-primary" onclick="gameAnswer('V')"
+                        style="min-width:100px;font-size:1.2rem;">V</button>
+                    <button class="btn btn-secondary" onclick="gameAnswer('F')"
+                        style="min-width:100px;font-size:1.2rem;">F</button>
+                </div>
+                <div id="game-fb" class="feedback" style="margin-top:12px;"></div>
+                <p id="game-score" style="margin-top:10px;font-weight:700;color:var(--azul);"></p>
+            </div>
+            <button class="btn btn-primary" onclick="resetGame()" style="margin-top:10px;">🔄 Reiniciar juego</button>
+        </div>
+
+        <!-- ===== SLIDE 17 – APLICACIÓN PRÁCTICA ===== -->
+        <div class="slide" style="background:var(--bg-claro);">
+            <h1>🌎 Aplicación Práctica</h1>
+            <div class="card blue" style="max-width:700px;">
+                <p style="font-size:1.05rem;"><strong style="color:var(--naranja);">p :</strong> «Estudio.» &nbsp;&nbsp;
+                    <strong style="color:var(--naranja);">q :</strong> «Apruebo el examen.»
+                </p>
+                <table class="truth-table" style="margin-top:14px;">
+                    <tr>
+                        <th>Conectivo</th>
+                        <th>Expresión</th>
+                        <th>Significado</th>
+                    </tr>
+                    <tr>
+                        <td>Conjunción</td>
+                        <td>p ∧ q</td>
+                        <td>Estudio <strong>y</strong> apruebo</td>
+                    </tr>
+                    <tr>
+                        <td>Disyunción</td>
+                        <td>p ∨ q</td>
+                        <td>Estudio <strong>o</strong> apruebo</td>
+                    </tr>
+                    <tr>
+                        <td>Condicional</td>
+                        <td>p → q</td>
+                        <td><strong>Si</strong> estudio, <strong>entonces</strong> apruebo</td>
+                    </tr>
+                    <tr>
+                        <td>Bicondicional</td>
+                        <td>p ↔ q</td>
+                        <td>Apruebo <strong>si y solo si</strong> estudio</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="card accent" style="max-width:700px;margin-top:10px;text-align:center;">
+                <p style="font-size:1rem;">🤔 <strong>Pregunta reflexiva:</strong> ¿Por qué el condicional puede ser
+                    verdadero aunque <em>no</em> estudies? Porque si la condición (estudiar) no se cumple, la «promesa»
+                    no se rompe.</p>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 18 – REPASO FINAL ===== -->
+        <div class="slide" style="background:var(--blanco);">
+            <h1>🔁 Repaso Final</h1>
+            <div id="rev1" class="card accent" style="max-width:700px;">
+                <p style="font-weight:700;margin-bottom:10px;">1. ¿Cuál es la diferencia entre una proposición simple y
+                    una compuesta?</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                    <button class="btn btn-option" onclick="checkQ('r1',this,'simple')">La simple tiene una idea; la
+                        compuesta une varias con conectivos</button>
+                    <button class="btn btn-option" onclick="checkQ('r1',this,'wrong')">No hay diferencia</button>
+                </div>
+                <div id="fb-r1" class="feedback"></div>
+            </div>
+            <div id="rev2" class="card accent" style="max-width:700px;margin-top:10px;">
+                <p style="font-weight:700;margin-bottom:10px;">2. El símbolo ∨ corresponde a:</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                    <button class="btn btn-option" onclick="checkQ('r2',this,'conj')">Conjunción</button>
+                    <button class="btn btn-option" onclick="checkQ('r2',this,'disy')">Disyunción</button>
+                    <button class="btn btn-option" onclick="checkQ('r2',this,'bic')">Bicondicional</button>
+                </div>
+                <div id="fb-r2" class="feedback"></div>
+            </div>
+            <div id="rev3" class="card accent" style="max-width:700px;margin-top:10px;">
+                <p style="font-weight:700;margin-bottom:10px;">3. p ↔ q es verdadero cuando:</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                    <button class="btn btn-option" onclick="checkQ('r3',this,'same')">Ambas tienen el mismo
+                        valor</button>
+                    <button class="btn btn-option" onclick="checkQ('r3',this,'diff')">Tienen valores diferentes</button>
+                </div>
+                <div id="fb-r3" class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 19 – METACOGNICIÓN ===== -->
+        <div class="slide" style="background:var(--bg-claro);">
+            <h1>🪞 Metacognición</h1>
+            <div class="card blue" style="max-width:650px;">
+                <ul class="clean">
+                    <li>¿Qué conectivo comprendí mejor?</li>
+                    <li>¿Cuál me resultó más difícil? ¿Por qué?</li>
+                    <li>¿Por qué es importante la lógica en matemáticas?</li>
+                </ul>
+            </div>
+            <p class="txt" style="margin-top:14px;color:#888;">Reflexiona con honestidad: identificar tus fortalezas y
+                debilidades te hace mejor estudiante. 💪</p>
+        </div>
+
+        <!-- ===== SLIDE 20 – CIERRE ===== -->
+        <div class="slide" style="background:linear-gradient(135deg,var(--bg-claro),#ddeaf3);">
+            <div class="star">⭐</div>
+            <h1 style="font-size:2.2rem;">¡Felicidades!</h1>
+            <p class="txt" style="font-size:1.2rem;max-width:600px;">¡Ahora puedes analizar afirmaciones como un
+                verdadero<br><strong>pensador lógico!</strong></p>
+            <div style="display:flex;gap:14px;margin-top:20px;flex-wrap:wrap;justify-content:center;">
+                <span class="tag v" style="font-size:1.1rem;">✔ Conjunción</span>
+                <span class="tag v" style="font-size:1.1rem;">✔ Disyunción</span>
+                <span class="tag v" style="font-size:1.1rem;">✔ Condicional</span>
+                <span class="tag v" style="font-size:1.1rem;">✔ Bicondicional</span>
+            </div>
+            <div
+                style="margin-top:18px;background:var(--naranja);color:#fff;font-weight:700;font-size:1.1rem;padding:14px 32px;border-radius:12px;text-align:center;letter-spacing:1px;">
+                COLEGIO ESCOLARIS<br>¡SIGUE ADELANTE!</div>
+        </div>
+
+    </div><!-- /deck -->
+
+    <script>
+        /* ===== NAVIGATION ===== */
+        const slides = document.querySelectorAll('.slide');
+        let cur = 0;
+        function show(n) {
+            if (n < 0 || n >= slides.length) return;
+            slides[cur].classList.remove('active');
+            if (n > cur) slides[cur].classList.add('prev');
+            cur = n;
+            slides[cur].className = 'slide active';
+            document.getElementById('progress').style.width = ((cur / (slides.length - 1)) * 100) + '%';
+            document.querySelector('.arrow.left').style.display = cur === 0 ? 'none' : 'flex';
+            document.querySelector('.arrow.right').style.display = cur === slides.length - 1 ? 'none' : 'flex';
+        }
+        function go(d) { show(cur + d); }
+        document.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+        show(0);
+
+        /* ===== QUIZ ENGINE ===== */
+        const answers = { q1: 'F', q2: 'when-one-false', q3: 'conj', r1: 'simple', r2: 'disy', r3: 'same' };
+        const explanations = {
+            q1: 'La disyunción (∨) solo es verdadera si al menos una es V. Si ambas son F, el resultado es F.',
+            q2: 'La conjunción es falsa cuando al menos una proposición es falsa; solo es V cuando ambas son V.',
+            q3: 'La palabra «y» corresponde a la conjunción, cuyo símbolo es ∧.',
+            r1: 'Una proposición simple tiene una sola idea; la compuesta une proposiciones simples mediante conectivos.',
+            r2: 'El símbolo ∨ representa la disyunción, que equivale a «o».',
+            r3: 'El bicondicional es verdadero cuando ambas proposiciones tienen el mismo valor (ambas V o ambas F).'
+        };
+        function checkQ(id, btn, val) {
+            const fb = document.getElementById('fb-' + id);
+            const correct = val === answers[id];
+            btn.classList.add(correct ? 'correct' : 'wrong');
+            fb.className = 'feedback show ' + (correct ? 'ok' : 'no');
+            fb.textContent = correct ? '✔ ¡Correcto! ' + explanations[id] : '✘ Incorrecto. ' + explanations[id] + ' Intenta de nuevo.';
+            if (!correct) setTimeout(() => { btn.classList.remove('wrong'); }, 1200);
+        }
+
+        /* ===== GAME ENGINE ===== */
+        const gameData = [
+            { q: 'p = V, q = V → p ∧ q = ?', a: 'V' },
+            { q: 'p = V, q = F → p ∧ q = ?', a: 'F' },
+            { q: 'p = F, q = F → p ∨ q = ?', a: 'F' },
+            { q: 'p = F, q = V → p ∨ q = ?', a: 'V' },
+            { q: 'p = V, q = F → p → q = ?', a: 'F' },
+            { q: 'p = F, q = V → p → q = ?', a: 'V' },
+            { q: 'p = V, q = V → p ↔ q = ?', a: 'V' },
+            { q: 'p = V, q = F → p ↔ q = ?', a: 'F' },
+            { q: 'p = F, q = F → p ↔ q = ?', a: 'V' },
+            { q: 'p = F, q = F → p ∧ q = ?', a: 'F' },
+        ];
+        let gi = 0, gs = 0;
+        function loadGame() {
+            if (gi >= gameData.length) { document.getElementById('game-q').textContent = '🎉 ¡Terminaste el juego!'; document.getElementById('game-fb').className = 'feedback'; document.getElementById('game-score').textContent = 'Puntaje final: ' + gs + '/' + gameData.length; return; }
+            document.getElementById('game-q').textContent = (gi + 1) + '. ' + gameData[gi].q;
+            document.getElementById('game-fb').className = 'feedback';
+        }
+        function gameAnswer(v) {
+            if (gi >= gameData.length) return;
+            const fb = document.getElementById('game-fb');
+            if (v === gameData[gi].a) { gs++; fb.className = 'feedback show ok'; fb.textContent = '✔ ¡Correcto! Muy bien 🎉'; setTimeout(() => { gi++; loadGame(); }, 1000); }
+            else { fb.className = 'feedback show no'; fb.textContent = '✘ Incorrecto, intenta otra vez.'; }
+            document.getElementById('game-score').textContent = 'Aciertos: ' + gs + ' / ' + (gi + 1);
+        }
+        function resetGame() { gi = 0; gs = 0; document.getElementById('game-score').textContent = ''; loadGame(); }
+        loadGame();
+    </script>
+</body>
+
+</html>
